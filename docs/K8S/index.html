@@ -5,8 +5,8 @@
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">导读 | xiaonya</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="http://xiaonya.github.io/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="http://xiaonya.github.io/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="http://xiaonya.github.io/docs/K8S/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="导读 | xiaonya"><meta data-rh="true" name="description" content="本笔记主要用于记录k8s的学习过程，包括一些基础概念，常用命令，常见问题等，后续会不断更新。目标是通过这个学习笔记，能够帮助自己更好地理解k8s，同时也希望能够在熟练后能够考个cka的证书来证明自己，也有利于自己后续的就业和职业发展。"><meta data-rh="true" property="og:description" content="本笔记主要用于记录k8s的学习过程，包括一些基础概念，常用命令，常见问题等，后续会不断更新。目标是通过这个学习笔记，能够帮助自己更好地理解k8s，同时也希望能够在熟练后能够考个cka的证书来证明自己，也有利于自己后续的就业和职业发展。"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="http://xiaonya.github.io/docs/K8S/"><link data-rh="true" rel="alternate" href="http://xiaonya.github.io/docs/K8S/" hreflang="en"><link data-rh="true" rel="alternate" href="http://xiaonya.github.io/docs/K8S/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"导读","item":"http://xiaonya.github.io/docs/K8S/"}]}</script><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="xiaonya RSS Feed">
 <link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="xiaonya Atom Feed"><link rel="stylesheet" href="/assets/css/styles.aaaead2f.css">
-<script src="/assets/js/runtime~main.64f1c256.js" defer="defer"></script>
-<script src="/assets/js/main.124b7c43.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.b59e6776.js" defer="defer"></script>
+<script src="/assets/js/main.000ec05e.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -18,7 +18,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="栏目内容">栏目内容<a href="#栏目内容" class="hash-link" aria-label="Direct link to 栏目内容" title="Direct link to 栏目内容" translate="no">​</a></h2>
 <ul>
 <li class="">入门基础概念：集群里有哪些组件、对象怎么组织、网络和存储怎么走，先过一遍有个印象</li>
-<li class="">CKA 备考笔记：学习计划加按周记录的学习过程，每周有实操记录和复习测试</li>
+<li class="">CKA 备考笔记：学习计划加按周记录的学习过程，目前到 Week 8（认证与鉴权），每周有实操记录和复习测试</li>
 <li class="">命令速查：平时用到的 kubectl 命令，按场景记的</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="学习顺序">学习顺序<a href="#学习顺序" class="hash-link" aria-label="Direct link to 学习顺序" title="Direct link to 学习顺序" translate="no">​</a></h2>
@@ -26,9 +26,9 @@
 <li class="">先看入门基础概念，知道集群里有哪些东西</li>
 <li class="">按周推进 CKA 的学习，每周在集群上做实验，做完做一份闭卷测试</li>
 <li class="">命令忘了就查命令速查</li>
-<li class="">考纲、考试形式、备考策略看 CKA 备考总览</li>
+<li class="">考纲、考试形式、备考策略看 CKA 备考总览，考期临近时按复习路线图走</li>
 </ol>
-<p>CKA 的计划和进度记在 <a class="" href="/docs/K8S/CKA/CKA学习计划">CKA 学习计划</a> 里，考纲和考试细节在 <a class="" href="/docs/K8S/CKA/CKA备考总览">CKA 备考总览</a>。</p>
+<p>CKA 的计划和进度记在 <a class="" href="/docs/K8S/CKA/CKA学习计划">CKA 学习计划</a> 里，考纲和考试细节在 <a class="" href="/docs/K8S/CKA/CKA备考总览">CKA 备考总览</a>，按权重排的复习顺序和考场清单在 <a class="" href="/docs/K8S/CKA/复习路线图">复习路线图</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="参考教程">参考教程<a href="#参考教程" class="hash-link" aria-label="Direct link to 参考教程" title="Direct link to 参考教程" translate="no">​</a></h2>
 <ul>
 <li class=""><a href="https://kubernetes.feisky.xyz/introduction/index" target="_blank" rel="noopener noreferrer" class="">feisky参考指南</a></li>
