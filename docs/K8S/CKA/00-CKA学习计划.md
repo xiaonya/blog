@@ -5,14 +5,14 @@ sidebar_position: 1
 
 # CKA 学习计划
 
-> 数据来源：WorkBuddy 项目看板「CKA 备考总计划」及其 15 个周任务，快照时间 **2026-10-18**。
+> 数据来源：WorkBuddy 项目看板「CKA 备考总计划」及其 16 个周任务，快照时间 **2026-11-15**。
 > 看板是唯一事实来源，本页可能滞后；进度有变化以看板为准。
 
 这个计划是全程在 AI 辅助下排的，周次划分、考点对照和时间安排都是，具体实验由我自己在集群上做。
 
 ## 进度总览
 
-**7 / 15 个周任务完成**（Week 0 ~ Week 6），当前进行 Week 7。表里有 8 个 ✅ 是因为 Week 5 拆出了一个 Week 5B 子任务专攻 Gateway API，看板上它挂在 Week 5 下面，不单独计数。
+**10 / 16 个周任务完成**（Week 0 ~ Week 8），下一步是 Week 9A 的排障练习。表里的 ✅ 有 11 个，比看板多 1 个：Week 5B 是 Week 5 的子任务，看板上不单独计数。最后一行「机动」是计划页自己加的缓冲周，也不在 16 个周任务里。
 
 一条主干：先用四周把集群从零搭起来、把核心对象跑一遍，再用 Week 5~6 打通网络与存储，最后把 30% 权重的排障拆成两周专门练。轻量内容（配置、密钥、控制器）不单独占周，压在对应周里。
 
@@ -28,31 +28,30 @@ sidebar_position: 1
 | Week 5 | 服务与网络：Service / Ingress / NetworkPolicy | 10-06 收尾 | ✅ 完成 |
 | Week 5B | Gateway API：GatewayClass / Gateway / HTTPRoute | 10-06 起 | ✅ 完成 |
 | Week 6 | 存储与 Volume：PV / PVC / StorageClass | 10-12 | ✅ 完成 |
-| **Week 7** | **调度与自动伸缩：NodeSelector / Taint / Affinity / HPA** | **10-19** | 🔵 进行中 |
-| Week 8 | RBAC 与安全：ServiceAccount / Role / ClusterRole | 10-26 | ⬜ 待开始 |
-| Week 9A | 排障基础：应用与网络（Troubleshooting 30% · 应用侧） | 11-02 | ⬜ 待开始 |
-| Week 9B | 排障进阶：集群与节点（Troubleshooting 30% · 集群侧） | 11-09 | ⬜ 待开始 |
-| Week 10A | etcd 备份 / 集群维护 / Helm | 11-16 | ⬜ 待开始 |
-| Week 10B | Kustomize / CRD / Operator | 11-16（后半周） | ⬜ 待开始 |
-| Week 11 | 模拟考试与弱项补强 | 11-23 | ⬜ 待开始 |
-| Week 12 | killer.sh 第 2 次 + 冲刺 + 考前 | 11-30 | ⬜ 待开始 |
+| Week 7 | 调度与自动伸缩：NodeSelector / Taint / Affinity / HPA | 10-19 ~ 10-31 | ✅ 完成 |
+| Week 8A | 认证与鉴权：身份 / RBAC / 验证排障 | 11-01 ~ 11-08 | ✅ 完成 |
+| Week 8B | 身份与凭证：SA token / 证书 / PSA | 11-09 ~ 11-15 | ✅ 完成 |
+| Week 9A | 排障基础：应用与网络（Troubleshooting 30% · 应用侧） | 11-16 ~ 11-22 | ⬜ 待开始 |
+| Week 9B | 排障进阶：集群与节点（Troubleshooting 30% · 集群侧） | 11-23 ~ 11-29 | ⬜ 待开始 |
+| Week 10A | etcd 备份 / 集群维护 / Helm | 11-30 ~ 12-06 | ⬜ 待开始 |
+| Week 10B | Kustomize / CRD / Operator | 12-07 ~ 12-13 | ⬜ 待开始 |
+| Week 11 | 模拟考试与弱项补强 | 12-14 ~ 12-20 | ⬜ 待开始 |
+| Week 12 | killer.sh 第 2 次 + 冲刺 + 考前 | 12-21 ~ 12-27 | ⬜ 待开始 |
+| 机动 | 补漏与回顾，不放新内容 | 12-28 ~ 01-03 | ⬜ 待开始 |
 
-> 考试窗口：**12-07 之后**，目前尚未预约，时间可自由调整。
-> Week 10A 和 10B 共用 11-16 这一周，前半周做 etcd/维护，后半周做 Kustomize/CRD。
+> 考试窗口：**2027-01-04 ~ 01-17**，尚未预约。
+> 万一首考不过，到 01-31 之前还来得及用掉第二次机会，春节（2027-02-06）前可以彻底收口。
+> 原计划 Week 10A 和 10B 挤在一周，重排后各占一周，Kustomize / CRD / Operator 这块新考纲内容有整周时间。
 
-## 本周（Week 7）待办
+## 进度偏差与重排
 
-**核心知识点**：nodeSelector / nodeName、Taints & Tolerations、Affinity & Anti-Affinity（node & pod）、topologySpreadConstraints、HPA、LimitRange / ResourceQuota
+原计划是 2026-10-09 定的。Week 7 实际用了 10-19 到 10-31，Week 8 拆成 8A/8B 又用了两周（11-01 到 11-15），比原计划晚约两周半。
 
-- [ ] 给节点打 label，用 nodeSelector 调度
-- [ ] `kubectl taint nodes` 添加污点，测试容忍
-- [ ] 配置 nodeAffinity 的 required / preferred
-- [ ] 配置 podAntiAffinity 分散 Pod
-- [ ] 部署 metrics-server + HPA，压测触发自动伸缩
+**2026-11-15 已按新节奏重排**：剩余六周从 11-16 开始每周一周，12-28 起留一周机动，考试窗口定在 2027-01-04 到 01-17。这样比原计划宽松，Week 10B 也从「半周」变成整周。
 
-> ⚠️ 本地集群目前**没装 metrics-server**，`kubectl top` 不可用，HPA 这一项要先补装才能做（见 [CKA 备考总览](./01-CKA备考总览.md) 第一节的环境状态表）。
+重排时优先保证两件事：故障排除有整整两周（9A/9B），考前有一周专门补漏。顺序本身按权重排，不受日期影响，见 [复习路线图](./02-复习路线图.md)。
 
-参考文档方向：`kubernetes.io/docs` → Concepts → Scheduling, Preemption and Eviction
+Week 7 和 Week 8 的实际内容看这两周的笔记：[调度约束](./Week7/01-调度约束.md)、[指标与弹性伸缩](./Week7/03-指标与弹性伸缩.md)、[认证与鉴权](./Week8/01-认证与鉴权.md)。
 
 ## 考纲对照结论（2026-10-09 核定）
 
