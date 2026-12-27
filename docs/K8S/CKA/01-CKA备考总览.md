@@ -19,36 +19,39 @@ sidebar_position: 2
 ## 一、本地练习环境
 
 > 本节描述的是**本机练习集群**（192.168.10.12）的实际状态，不是考试环境。
-> 最后复查：**2026-11-15 12:56**（`kubectl get nodes` / `get pods -n kube-system` / `kubectl top nodes` / `df -h` 实测）
+> 最后复查：**2026-12-27 17:22**（`kubectl get nodes` / `get pods -n kube-system` / `helm version` / `df -h` 实测）
 
 ### 1. 当前环境状态
 
 | 项目 | 状态 | 说明 |
 |------|------|------|
 | kubectl context | ✅ `kubernetes-admin@kubernetes` | KUBECONFIG 已导出 `/etc/kubernetes/admin.conf` |
-| 集群版本 | ✅ Client / Server 均 **v1.36.3** | 考试环境 v1.37，差一个小版本，影响很小 |
-| 三节点 | ✅ k8s-master / node01 / node02 全部 Ready | 已稳定运行 **97 天** |
+| 集群版本 | ✅ Client / Server 均 **v1.36.7** | Week 10A 从 v1.36.3 升级上来的，考试环境 v1.37 |
+| 三节点 | ✅ k8s-master / node01 / node02 全部 Ready | 已稳定运行 **139 天** |
 | 系统 / 内核 | ✅ Fedora 44 Server / 6.19.10-300 | 三节点一致 |
 | 容器运行时 | ✅ containerd 2.3.3 | 三节点一致 |
 | CNI | ✅ Calico **v3.29.1** | kube-system 14 个 Pod 全部 Running |
-| 命名空间 | 9 个 | 含 Week 3~8 的练习 ns |
-| Ingress | ✅ IngressClass `nginx`（ingress-nginx，49 天） | Week 5 实操用 |
-| Gateway API | ✅ GatewayClass `nginx`（NGINX Gateway Fabric，41 天，Accepted=True） | Week 5 实操用 |
-| 动态存储 | ✅ StorageClass `nfs-client`（nfs-subdir-external-provisioner，`WaitForFirstConsumer`，允许扩容，32 天） | Week 6 实操用 |
-| metrics-server | ✅ **v0.9.1**（15 天） | `kubectl top` 可用，Week 7 HPA 依赖它 |
+| 命名空间 | 11 个 | 含 Week 3~10 的练习 ns（kz-*、cert-manager 等） |
+| Ingress | ✅ IngressClass `nginx`（ingress-nginx，91 天） | Week 5 实操用 |
+| Gateway API | ✅ GatewayClass `nginx`（NGINX Gateway Fabric，83 天，Accepted=True） | Week 5 实操用 |
+| 动态存储 | ✅ StorageClass `nfs-client`（nfs-subdir-external-provisioner，`WaitForFirstConsumer`，允许扩容，75 天） | Week 6 实操用 |
+| metrics-server | ✅ **v0.9.1** | `kubectl top` 可用，Week 7 HPA 依赖它 |
+| helm | ✅ **v3.22.2** | Week 10B 装的，Architecture 域的 Helm 考点 |
+| cert-manager | ✅ v1.22.0（cert-manager / cainjector / webhook 均 1/1） | Week 10B Day4-5 的 Operator 实操 |
+| CRD | 50 个 | cert-manager 等注册进来的 |
 | bash 补全 | ✅ 已装 `/etc/bash_completion.d/kubectl` | 8 月时还是待配 |
 | alias | ⚠️ 只配了 `alias k='kubectl'` | `kg/kd/kl/kaf` 未配，见第 3 小节 |
 | jq / vim / yq | ✅ 全部就位（`/usr/sbin/`） | yq 8 月未装，现已装 |
-| helm | ❌ 未装 | 架构域（25%）考点，Week 10A 要用 |
-| 磁盘 / | ⚠️ 58G 总量，已用 33G，**可用 26G（57%）** | 一个月内没继续涨，暂时安全 |
+| 磁盘 / | ⚠️ 58G 总量，已用 34G，**可用 25G（59%）** | 基本持平，暂时安全 |
 
 ### 2. 相比 2026-08-09 那次体检
 
 - **三件待办全部完成**：bash 补全、alias k、yq 都已就位
 - **练习环境补齐了 Week 5/6 需要的组件**：ingress-nginx、NGINX Gateway Fabric、NFS 动态供给
-- **磁盘可用从 53G 降到 26G**：镜像层 + PV 数据累积。最近一个月没继续涨，暂时安全，但清理习惯还是要养成（`kubectl delete ns`、`crictl rmi --prune`）
-- **metrics-server 已补上**（v0.9.1，10 月下旬装的），`kubectl top` 和 HPA 现在能用
-- **仅剩一个缺口**：helm，Week 10A（etcd / 集群维护 / Helm）要用
+- **磁盘可用从 53G 降到 25G**：镜像层 + PV 数据累积，最近一个月基本没涨，但清理习惯还是要养成（`kubectl delete ns`、`crictl rmi --prune`）
+- **metrics-server 已补上**（v0.9.1），`kubectl top` 和 HPA 现在能用
+- **helm 和 cert-manager 也装上了**，Week 10A/10B 之后环境里已经没有缺的组件
+- **集群升过级了**：v1.36.3 → v1.36.7（Week 10A 的 kubeadm upgrade 实操）
 
 ### 3. 环境配置（留档）
 
