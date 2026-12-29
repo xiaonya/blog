@@ -31,6 +31,15 @@ const FRIENDS = [
     initial: 'M',
     accent: '#e07b39',
   },
+  {
+    name: 'zhufu',
+    url: 'https://www.zhufucdev.com/',
+    desc: 'Caturday 的个人站点，记录日常与长文',
+    domain: 'zhufucdev.com',
+    avatar: '/img/friends/zhufu.png',
+    initial: 'Z',
+    accent: '#e11d48',
+  },
 ];
 
 function FriendCard({name, url, desc, domain, avatar, initial, accent}) {
@@ -69,7 +78,7 @@ export default function Links() {
         <div className="container">
           <header className={styles.header}>
             <Heading as="h1" className={styles.title}>友情链接</Heading>
-            <p className={styles.subtitle}>一些常去的站点，点卡片直接跳转</p>
+            <p className={styles.subtitle}>朋友们的博客</p>
           </header>
           <div className={styles.grid}>
             {FRIENDS.map((f) => (
