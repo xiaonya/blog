@@ -113,6 +113,7 @@ const config = {
             position: 'left',
             label: '运维',
           },
+          {to: '/links', label: '友链', position: 'right'},
           {to: '/blog', label: 'Timeline', position: 'right'},
           {
             href: 'https://github.com/facebook/docusaurus',
