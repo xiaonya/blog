@@ -47,10 +47,8 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
-          // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+          editUrl: 'https://github.com/xiaonya/blog/tree/main/',
         },
         blog: {
           showReadingTime: true,
@@ -58,10 +56,8 @@ const config = {
             type: ['rss', 'atom'],
             xslt: true,
           },
-          // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+          editUrl: 'https://github.com/xiaonya/blog/tree/main/',
           // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -97,9 +93,9 @@ const config = {
           },
           {
             type: 'docSidebar',
-            sidebarId: 'CTFSidebar',
+            sidebarId: 'OceanBaseSidebar',
             position: 'left',
-            label: 'CTF例题',
+            label: 'OceanBase',
           },
           {
             type: 'docSidebar',
@@ -116,7 +112,7 @@ const config = {
           {to: '/links', label: '友链', position: 'right'},
           {to: '/blog', label: 'Timeline', position: 'right'},
           {
-            href: 'https://github.com/facebook/docusaurus',
+            href: 'https://github.com/xiaonya/blog',
             label: 'GitHub',
             position: 'right',
           },
@@ -126,11 +122,23 @@ const config = {
         style: 'dark',
         links: [
           {
-            title: 'Docs',
+            title: '笔记',
             items: [
               {
-                label: 'Tutorial',
-                to: '/docs/intro',
+                label: 'K8S',
+                to: '/docs/K8S/',
+              },
+              {
+                label: 'OceanBase',
+                to: '/docs/OceanBase/intro',
+              },
+              {
+                label: '软考',
+                to: '/docs/ruankao/intro',
+              },
+              {
+                label: '运维',
+                to: '/docs/operation/intro',
               },
             ],
           },
@@ -139,7 +147,7 @@ const config = {
             items: [
               {
                 label: 'GitHub',
-                href: 'https://github.com/facebook/docusaurus',
+                href: 'https://github.com/xiaonya/blog',
               },
               {
                 label: 'Mail',
@@ -155,17 +163,17 @@ const config = {
             title: 'More',
             items: [
               {
-                label: 'Blog',
+                label: 'Timeline',
                 to: '/blog',
               },
-              // {
-              //   label: 'GitHub',
-              //   href: 'https://github.com/facebook/docusaurus',
-              // },
+              {
+                label: '友链',
+                to: '/links',
+              },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} xiaonya. Built with Docusaurus.`,
       },
       prism: {
         theme: prismThemes.github,
